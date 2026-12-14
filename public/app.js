@@ -73,7 +73,7 @@ function renderWeek() {
   const w = cur.weeks.find((x) => x.n === active);
   const items = weekItems(w), done = items.filter((i) => st.done[i.id]).length;
   const view = $('#view');
-  view.replaceChildren(
+  view.replaceChildren(...[
     h('h1', {}, `Minggu ${w.n} — ${w.title}`),
     h('p', { class: 'sub' }, `${done}/${items.length} selesai · bonus minggu +${cur.points.week} poin, bonus hari +${cur.points.day}`),
     w.note && h('div', { class: 'note' }, '⚠️ ' + w.note),
@@ -87,7 +87,8 @@ function renderWeek() {
         d.items.map((it) => itemRow(it, w)),
         peeked && h('div', { class: 'rlist' }, h('b', {}, `Daftar ulang (${peeked.length} lab):`),
           peeked.length ? h('ul', {}, peeked.map((i) => h('li', {}, h('a', { href: i.u, target: '_blank', rel: 'noopener' }, i.t)))) : h('div', { class: 'muted' }, 'Belum ada. Tandai 👀 di lab yang kamu buka solusinya.')));
-    }));
+    }),
+  ].flat().filter(Boolean));
 }
 
 function render() { renderHero(); renderNav(); renderWeek(); }
