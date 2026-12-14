@@ -1,0 +1,9 @@
+{
+  "name": "learn-web-security",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal web security learning tracker",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.5" }
+}
